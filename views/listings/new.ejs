@@ -1,0 +1,67 @@
+<% layout("/layouts/boilerplate") %>
+    <div class="row">
+        <div class="col-8 offset-2">
+            <br>
+            <h3>Create A New Listing</h3>
+            <form action="/listings" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label" for="title">Title</label>
+                    <input required id="title" class="form-control" type="text" name="listing[title]"
+                        placeholder="Add a catchy title">
+                    <div class="valid-feedback">Title looks good!</div>
+                    <div class="invalid-feedback">Please enter a catchy title</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="description">Description</label>
+                    <textarea required id="description" class="form-control" name="listing[description]"
+                        placeholder="Write description"></textarea>
+                    <div class="invalid-feedback">Please enter a short description</div>
+                </div>
+
+
+                <div class="mb-3">
+                    <label class="form-label" for="category">Category</label>
+                    <select required id="category" class="form-select" name="listing[category]">
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="trending">Trending</option>
+                        <option value="rooms">Rooms</option>
+                        <option value="iconic_cities">Iconic Cities</option>
+                        <option value="mountain">Mountain</option>
+                        <option value="castles">Castles</option>
+                        <option value="amazing_pools">Amazing Pools</option>
+                        <option value="camping">Camping</option>
+                        <option value="farms">Farms</option>
+                        <option value="arctic">Arctic</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a category</div>
+                </div>
+
+
+                <div class="mb-3">
+                    <label class="form-label" for="image">Image</label>
+                    <input id="image" required class="form-control" type="file" name="listing[image]">
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label class="form-label" for="price">Price</label>
+                        <input required id="price" class="form-control" name="listing[price]" placeholder="1200">
+                        <div class="invalid-feedback">Price should be valid</div>
+                    </div>
+                    <div class="mb-3 col-md-8">
+                        <label class="form-label" for="country">Country</label>
+                        <input required id="country" class="form-control" type="text" name="listing[country]"
+                            placeholder="India">
+                        <div class="invalid-feedback">Country name should be valid</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="location">Location</label>
+                    <input required id="location" class="form-control" type="text" name="listing[location]"
+                        placeholder="Nangloi, Delhi">
+                    <div class="invalid-feedback">Location should be valid</div>
+                </div>
+                <button class="btn btn-danger add-btn">Add</button>
+                <br><br>
+            </form>
+        </div>
+    </div>

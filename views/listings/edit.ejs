@@ -1,0 +1,50 @@
+<% layout("/layouts/boilerplate") %>
+    <br>
+<div class="row col-8 offset-2">
+    <h3>Edit Your Listing</h3>
+    <form action="/listings/<%= listing._id %>?_method=PUT" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+        <div class="mb-3">
+            <label class="form-label" for="title">Title</label>
+            <input required id="title" class="form-control" type="text" name="listing[title]" value="<%= listing.title %>">
+            <div class="valid-feedback">Title looks good!</div>
+            <div class="invalid-feedback">Please enter a catchy title</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="description">Description</label>
+            <textarea required id="description" class="form-control" name="listing[description]"><%= listing.description %></textarea>
+            <div class="invalid-feedback">Please enter a short description</div>
+        </div>
+
+
+        <div class="mb-3">
+            Original Listing Image <br>
+           <img width="200" src="<%= originalImagrUrl %>" alt="original_image">
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="img_link">Upload New Image</label>
+            <input id="img_link" class="form-control" type="file" name="listing[image]">
+        </div>
+
+
+        <div class="row">
+        <div class="mb-3 col-md-4">
+            <label class="form-label" for="price">Price</label>
+            <input required id="price" class="form-control" type="number" name="listing[price]" value="<%= listing.price %>" >
+            <div class="invalid-feedback">Price should be valid</div>
+        </div>
+        <div class="mb-3 col-md-8">
+            <label class="form-label" for="country">Country</label>
+            <input required id="country" class="form-control" type="text" name="listing[country]" value="<%= listing.country %>" >
+            <div class="invalid-feedback">Country name should be valid</div>
+        </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="location">Location</label>
+            <input required id="location" class="form-control" type="text" name="listing[location]" value="<%= listing.location %>">
+            <div class="invalid-feedback">Location should be valid</div>
+        </div>
+        <button class="btn btn-danger edit-btn">Update</button>
+    </form>
+</div>
+<br>
+
